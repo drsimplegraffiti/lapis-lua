@@ -1,0 +1,36 @@
+--
+-- local db = require("db.connection")
+-- local lfs = require("lfs") -- LuaFileSystem
+--
+-- local FileService = {}
+--
+-- FileService.upload_dir = "/tmp/uploads" -- make sure this exists and is writable
+--
+-- -- Ensure upload folder exists
+-- lfs.mkdir(FileService.upload_dir)
+--
+-- function FileService.save_file(user_id, filename, filedata)
+--     local filepath = FileService.upload_dir .. "/" .. tostring(user_id) .. "_" .. filename
+--
+--     local f = io.open(filepath, "wb")
+--     if not f then
+--         return nil, "Failed to open file for writing"
+--     end
+--
+--     f:write(filedata)
+--     f:close()
+--
+--     local res = db.query([[
+--         INSERT INTO user_files (user_id, filename, filepath)
+--         VALUES (?, ?, ?)
+--         RETURNING id, user_id, filename, filepath, created_at
+--     ]], user_id, filename, filepath)
+--
+--     return res[1]
+-- end
+--
+-- function FileService.get_files(user_id)
+--     return db.query("SELECT id, filename, filepath, created_at FROM user_files WHERE user_id = ?", user_id)
+-- end
+--
+-- return FileService

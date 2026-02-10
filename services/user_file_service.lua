@@ -1,0 +1,23 @@
+
+-- local db = require("db.connection")
+-- local lfs = require("lfs") -- optional, if you want to handle filesystem
+--
+-- local UserFileService = {}
+--
+-- -- Save file info in DB
+-- function UserFileService.create_file(user_id, filename, filepath)
+--     local res = db.query([[
+--         INSERT INTO user_files (user_id, filename, filepath)
+--         VALUES (?, ?, ?)
+--         RETURNING *
+--     ]], user_id, filename, filepath)
+--
+--     return res[1]
+-- end
+--
+-- -- Get all files for a user
+-- function UserFileService.list_files_by_user(user_id)
+--     return db.query("SELECT * FROM user_files WHERE user_id = ?", user_id)
+-- end
+--
+-- return UserFileService

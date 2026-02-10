@@ -1,0 +1,55 @@
+### Create User
+POST /users HTTP/1.1
+Host: localhost:8086
+Content-Type: application/json
+
+{
+  "name": "James",
+  "email": "james@test.com",
+  "password": "1234"
+}
+
+### Get All Users
+GET /users HTTP/1.1
+Host: localhost:8086
+Content-Type: application/json
+
+### Login (Use this to get a fresh token)
+POST /login HTTP/1.1
+Host: localhost:8086
+Content-Type: application/json
+
+{
+  "email": "jude@test.com",
+  "password": "1234"
+}
+
+### Get Profile (Replace the token below with the one from Login)
+GET /profile HTTP/1.1
+Host: localhost:8086
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjE0LCJpYXQiOjE3NzA2Mjg0MTcsImV4cCI6MTc3MDcxNDgxNywiZW1haWwiOiJqdWRlQHRlc3QuY29tIn0.jbaom36_y6BTTFOkwfqUHPjBBum7-wyJ7g_2sDXLmXk
+Content-Type: application/json
+
+
+### 1. Create a Player (Requires Token)
+# Replace <TOKEN> with the JWT from your login response
+POST /players HTTP/1.1
+Host: localhost:8086
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjE0LCJpYXQiOjE3NzA2Mjg0MTcsImV4cCI6MTc3MDcxNDgxNywiZW1haWwiOiJqdWRlQHRlc3QuY29tIn0.jbaom36_y6BTTFOkwfqUHPjBBum7-wyJ7g_2sDXLmXk
+
+{
+  "name": "ShurgeLIMIk",
+  "score": 150
+}
+
+### 2. Get All Players (Public)
+GET /players HTTP/1.1
+Host: localhost:8086
+Content-Type: application/json
+
+### 3. Get a Specific Player by ID (Public)
+# Replace '1' with an actual player ID from the list
+GET /players/3 HTTP/1.1
+Host: localhost:8086
+Content-Type: application/json
